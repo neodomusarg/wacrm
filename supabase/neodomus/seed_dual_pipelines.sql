@@ -16,7 +16,7 @@ DO $$
 DECLARE
   v_email               TEXT := 'neodomusarg@gmail.com';
   v_adopt_online_name   TEXT := 'WS / TiendaNube';
-  v_adopt_projects_name TEXT := NULL;
+  v_adopt_projects_name TEXT := 'Ventas B2B';
 
   v_user_id     UUID;
   v_account_id  UUID;
