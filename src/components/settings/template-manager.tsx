@@ -699,7 +699,7 @@ export function TemplateManager() {
               <Input
                 placeholder={t('namePlaceholder')}
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                onChange={(e) => { const v = e.target.value; setForm((prev) => ({ ...prev, name: v })); }}
                 disabled={editingId !== null}
                 className="bg-muted border-border text-foreground placeholder:text-muted-foreground disabled:opacity-60 disabled:cursor-not-allowed"
               />
@@ -746,7 +746,7 @@ export function TemplateManager() {
                   placeholder="en_US"
                   value={form.language}
                   onChange={(e) =>
-                    setForm({ ...form, language: e.target.value })
+                    { const v = e.target.value; setForm((prev) => ({ ...prev, language: v })); }
                   }
                   disabled={editingId !== null}
                   className="bg-muted border-border text-foreground placeholder:text-muted-foreground disabled:opacity-60 disabled:cursor-not-allowed"
@@ -815,7 +815,7 @@ export function TemplateManager() {
                     placeholder={t.raw('headerTextPlaceholder')}
                     value={form.header_content}
                     onChange={(e) =>
-                      setForm({ ...form, header_content: e.target.value })
+                      { const v = e.target.value; setForm((prev) => ({ ...prev, header_content: v })); }
                     }
                     maxLength={TEMPLATE_LIMITS.headerTextMaxLength}
                     className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
@@ -827,7 +827,7 @@ export function TemplateManager() {
                       placeholder={t.raw('headerSamplePlaceholder')}
                       value={form.header_sample}
                       onChange={(e) =>
-                        setForm({ ...form, header_sample: e.target.value })
+                        { const v = e.target.value; setForm((prev) => ({ ...prev, header_sample: v })); }
                       }
                       className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
                     />
@@ -873,7 +873,7 @@ export function TemplateManager() {
                     placeholder={t('mediaUrlPlaceholder', { format: form.header_format })}
                     value={form.header_media_url}
                     onChange={(e) =>
-                      setForm({ ...form, header_media_url: e.target.value })
+                      { const v = e.target.value; setForm((prev) => ({ ...prev, header_media_url: v })); }
                     }
                     className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
                   />
@@ -904,7 +904,7 @@ export function TemplateManager() {
                 placeholder={t.raw('bodyPlaceholder')}
                 value={form.body_text}
                 onChange={(e) =>
-                  setForm({ ...form, body_text: e.target.value })
+                  { const v = e.target.value; setForm((prev) => ({ ...prev, body_text: v })); }
                 }
                 rows={4}
                 maxLength={TEMPLATE_LIMITS.bodyMaxLength}
@@ -929,9 +929,12 @@ export function TemplateManager() {
                         placeholder={t('samplePlaceholder', { var: `{{${i + 1}}}` })}
                         value={val}
                         onChange={(e) => {
-                          const next = [...form.body_samples];
-                          next[i] = e.target.value;
-                          setForm({ ...form, body_samples: next });
+                          const v = e.target.value;
+                          setForm((prev) => {
+                            const next = [...prev.body_samples];
+                            next[i] = v;
+                            return { ...prev, body_samples: next };
+                          });
                         }}
                         className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
                       />
@@ -947,7 +950,7 @@ export function TemplateManager() {
                 placeholder={t('footerPlaceholder')}
                 value={form.footer_text}
                 onChange={(e) =>
-                  setForm({ ...form, footer_text: e.target.value })
+                  { const v = e.target.value; setForm((prev) => ({ ...prev, footer_text: v })); }
                 }
                 maxLength={TEMPLATE_LIMITS.footerMaxLength}
                 className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
